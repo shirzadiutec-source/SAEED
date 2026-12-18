@@ -1,0 +1,22 @@
+PILOT & ATC — نسخه آزمایشی UI (Flutter)
+
+محتوای فعلی:
+- صفحه اصلی و ناوبری
+- Weather شامل بخش‌های METAR / TAF / SIGMET / MAP
+- NOTAM با دسته‌بندی Airport / FIR / Route
+- Reference Center، Daily Updates، Store، Favorites و Settings
+- تم سرمه‌ای و طلایی
+
+توجه مهم:
+این نسخه فقط نمونه رابط کاربری است. داده‌های METAR/TAF/SIGMET و NOTAM زنده نیستند و برای عملیات پروازی/مراقبت پرواز قابل اتکا نیستند.
+
+ساخت APK با GitHub Actions:
+1) یک مخزن جدید و خالی در GitHub بسازید.
+2) تمام محتویات این پوشه را در مخزن بارگذاری کنید و در شاخه main قرار دهید.
+3) از تب Actions، گردش کار Build PILOT & ATC APK را انتخاب و Run workflow را اجرا کنید.
+4) پس از پایان موفق، در همان اجرای Workflow، بخش Artifacts فایل pilot-atc-test-apk را دریافت کنید.
+5) فایل app-release.apk داخل آن را به گوشی اندرویدی منتقل و نصب کنید.
+
+برای نصب APK ممکن است لازم باشد اجازه نصب برنامه از منبعی خارج از Play Store را برای برنامه‌ای که فایل را باز می‌کند فعال کنید.
+
+این بسته خودش APK کامپایل‌شده نیست؛ برای تولید APK به محیط Flutter و Android SDK نیاز است. Workflow بالا این کامپایل را روی runner لینوکس GitHub انجام می‌دهد.
