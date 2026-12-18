@@ -234,10 +234,27 @@ class Info extends StatelessWidget {
       trailing: const Icon(Icons.chevron_right, color: Colors.white54)));
 }
 class Tabs extends StatelessWidget {
-  final List<String> labels; const Tabs({super.key, required this.labels});
+  final List<String> labels;
+  const Tabs({super.key, required this.labels});
   @override
-  Widget build(BuildContext context) => Container(padding: const EdgeInsets.all(4),
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(4),
     decoration: BoxDecoration(color: navy2, borderRadius: BorderRadius.circular(12)),
-    child: Row(children: labels.map((x) => Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Text(x, textAlign: TextAlign.center, style: TextStyle(color: x == labels.first ? gold : Colors.white70, fontSize: 10, fontWeight: FontWeight.bold))))).toList());
+    child: Row(
+      children: labels.map((x) => Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Text(
+            x,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: x == labels.first ? gold : Colors.white70,
+              fontSize: 10,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      )).toList(),
+    ),
+  );
 }
