@@ -1,55 +1,27 @@
-# PILOT & ATC Information Center — Flutter MVP UI
+# Pilot ATC — update 0.2.0
 
-## Target platforms
-This project is planned for all three platforms from the beginning:
-- Android
-- iOS (iPhone and iPad)
-- Web
+## Included in this update
+- Settings > About app contains the supplied Persian creator line, English creator name, position and email.
+- Store contains three navigable categories: Aviation Books, Pilot Accessory, Training Material.
+- Store and category pages display `COMING SOON` and `بزودی محصولات بارگزاری میشود`.
+- App display name is `Pilot ATC` and a simple navy-blue square launcher icon with a yellow top-view aircraft is configured for Android/iOS.
+- GitHub Actions workflow builds a release APK and uploads it as `pilot-atc-release-apk`.
 
-Flutter lets us maintain one shared application codebase and a consistent design across these platforms. The current UI source is shared; platform-specific build folders and final signing/build steps are generated and configured during setup.
+## Important store publishing note
+The three categories and navigation are implemented in the app. Publishing products remotely without releasing a new app version requires a connected backend (database + file storage) and a secure administrator upload panel. Those services require an owner-controlled project/account and credentials; none were present in the supplied source project. Therefore this package does not claim that remote product uploads are already live. Once a backend is connected, product additions can appear in the existing app without a new APK.
 
-## Included screens
-- Home dashboard
-- Weather: METAR / TAF / SIGMET / Map layout and bilingual interpretation placeholders
-- NOTAM: Airport / FIR / Route layout
-- Reference Center: document categories
-- Daily Updates
-- Store (Coming Soon)
-- Favorites
-- Settings
+## Build APK with GitHub Actions
+1. Copy the project contents into the repository root (preserve `.github/workflows/build-apk.yml`).
+2. Push to `main` or `master`, or manually run **Actions → Build Pilot ATC APK → Run workflow**.
+3. Open the successful workflow run and download artifact `pilot-atc-release-apk`.
 
-## Important
-This is a UI prototype, not a live operational information service. It does NOT yet fetch live METAR, TAF, SIGMET or NOTAM data. Live feeds will only be enabled after validating authoritative sources, Iran coverage, access permissions, timestamps and update reliability. Original reports must remain visible alongside separate English and Persian interpretations.
+The APK is at `build/app/outputs/flutter-apk/app-release.apk` inside the build job and is also uploaded as a GitHub Actions artifact.
 
-## Setup and build
-Install the Flutter SDK first.
-
-### Android
-1. Install Android Studio and the Android SDK.
-2. From this directory run `flutter create .` if platform folders are not present.
-3. Run `flutter pub get`.
-4. Test with `flutter run`.
-5. Build with `flutter build apk --release`.
-
-### iOS
-1. A Mac computer with Xcode is required for the standard iOS build, simulator testing, signing and App Store submission.
-2. On the Mac, install Xcode and the iOS toolchain, then run `flutter doctor`.
-3. From this directory run `flutter create .` if the iOS platform folder is not present.
-4. Run `flutter pub get`.
-5. Test on an iPhone simulator or a connected iPhone with `flutter run`.
-6. Create a release build with `flutter build ipa --release` after configuring the Apple Developer signing settings.
-
-We can continue designing and implementing the shared Flutter code without owning a Mac. However, final iOS compilation, signing and device/App Store validation require access to macOS with Xcode (locally or through a suitable build service).
-
-### Web
-1. Enable the web target if needed with `flutter config --enable-web`.
-2. Run `flutter build web --release`.
-
-## Next milestones
-1. Refine the responsive interface for phone, tablet and desktop browsers.
-2. Build a secure administrator panel for daily updates and PDF library uploads.
-3. Add database and file storage.
-4. Integrate and validate weather sources.
-5. Establish official NOTAM access for Iran and international coverage.
-6. Add push notifications, saved favorites and production security.
-7. Test Android, iOS and Web separately before release.
+## Local build
+Requires Flutter stable and Android SDK:
+```bash
+flutter create --platforms=android .
+flutter pub get
+dart run flutter_launcher_icons
+flutter build apk --release
+```
